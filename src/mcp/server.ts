@@ -85,7 +85,7 @@ export function createMcpServer(toolService: TransactionToolService, statusServi
     "Update a Simplifi transaction by sending a full upsert payload merged from cache + patch.",
     {
       transactionId: z.string().min(1),
-      patch: z.preprocess((v) => (typeof v === "string" ? JSON.parse(v) : v), z.record(z.any())),
+      patch: z.preprocess((v) => (typeof v === "string" ? JSON.parse(v) : v), z.record(z.string(), z.any())),
     },
     async (input: any) => {
       const result = await toolService.updateTransaction(input);
